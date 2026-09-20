@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bible Plans & Devotions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-book-bible"></i>
+                <span>BiblePlans</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#verse-of-day" class="nav-link">Verse of Day</a></li>
+                <li><a href="#bible-reader" class="nav-link">Bible</a></li>
+                <li><a href="#emotions" class="nav-link">By Emotion</a></li>
+                <li><a href="#bible-plan" class="nav-link">365 Plan</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#prayer" class="nav-link">Prayer</a></li>
+            </ul>
+            <button class="donate-btn" id="donateBtn" type="button">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+                <span>Donate</span>
+            </button>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Bible Verse of the Day -->
+    <section id="verse-of-day" class="verse-of-day">
+        <div class="container">
+            <div class="verse-card">
+                <div class="verse-badge">
+                    <i class="fa-solid fa-sun"></i>
+                    <span>VERSE OF THE DAY</span>
+                </div>
+                <div class="verse-date" id="verse-date"></div>
+                <blockquote class="verse-text" id="verse-text"></blockquote>
+                <div class="verse-reference" id="verse-reference"></div>
+                <div class="verse-timer">
+                    <i class="fa-regular fa-clock"></i>
+                    <span id="timer-display"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bible Reader Section -->
+    <section id="bible-reader" class="bible-reader-section">
+        <div class="container">
+            <h2 class="section-title">Study the Word</h2>
+            <p class="section-subtitle">Select a book, chapter, and verse to read</p>
+        </div>
+        <div class="reader-wrapper">
+            <div class="bible-reader draggable" id="bibleReader">
+                <div class="reader-header">
+                    <h3>Bible Reader</h3>
+                    <button class="close-btn" id="closeReader">&times;</button>
+                    <div class="drag-handle" id="dragHandle">
+                        <i class="fa-solid fa-grip-lines"></i>
+                    </div>
+                </div>
+                
+                <div class="book-selector">
+                    <label for="bookSelect">Book</label>
+                    <select id="bookSelect"></select>
+                </div>
+                
+                <div class="chapter-selector">
+                    <label for="chapterSelect">Chapter</label>
+                    <select id="chapterSelect"></select>
+                </div>
+                
+                <div class="verse-selector">
+                    <label for="verseSelect">Verse</label>
+                    <select id="verseSelect"></select>
+                </div>
+                
+                <div class="browse-controls">
+                    <button class="control-btn" id="prevChapter">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button class="control-btn" id="nextChapter">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="reader-content">
+                    <div class="current-reference" id="currentRef"></div>
+                    <div class="verse-display" id="verseDisplay"></div>
+                    <div class="full-chapter-btn" id="showFullChapter">
+                        <span>Show Full Chapter</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <div class="full-chapter-content hidden" id="fullChapterContent">
+                    <div class="chapter-verse-list" id="chapterVerseList"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emotions & Feelings Section -->
+    <section id="emotions" class="emotions-section">
+        <div class="container">
+            <h2 class="section-title">Find Comfort by How You Feel</h2>
+            <p class="section-subtitle">God's Word for every emotion and situation</p>
+        </div>
+        <div class="emotions-slider-container">
+            <div class="slider-controls">
+                <button class="slider-btn prev-slider" id="prevEmotion">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <div class="emotion-slider" id="emotionSlider">
+                    <div class="slider-track" id="sliderTrack"></div>
+                </div>
+                <button class="slider-btn next-slider" id="nextEmotion">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="emotion-display" id="emotionDisplay">
+                <div class="emotion-icon" id="emotionIcon"></div>
+                <h3 class="emotion-title" id="emotionTitle"></h3>
+                <p class="emotion-description" id="emotionDesc"></p>
+                <div class="emotion-verses" id="emotionVerses"></div>
+            </div>
+            <div class="emotion-dots" id="emotionDots"></div>
+        </div>
+    </section>
+
+    <!-- Bible Plan Section -->
+    <section id="bible-plan" class="bible-plan-section">
+        <div class="container">
+            <h2 class="section-title">365-Day Bible Reading Plan</h2>
+            <p class="section-subtitle">Read through the Bible in a year</p>
+            
+            <div class="plan-controls">
+                <div class="plan-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="currentDay">1</span>
+                        <span class="stat-label">Day</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="progressPercent">0</span>
+                        <span class="stat-label">% Complete</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="chaptersRemaining">1189</span>
+                        <span class="stat-label">Chapters Left</span>
+                    </div>
+                </div>
+                <div class="plan-order">
+                    <label for="planOrder">Order:</label>
+                    <select id="planOrder">
+                        <option value="chronological">Chronological</option>
+                        <option value="new-testament">New Testament First</option>
+                        <option value="old-testament">Old Testament First</option>
+                        <option value="alternating">Alternating OT/NT</option>
+                        <option value="mixed">Mixed Daily</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="plan-progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="plan-navigation">
+                <button class="plan-nav-btn" id="prevDay">
+                    <i class="fa-solid fa-chevron-left"></i>
+                    Previous
+                </button>
+                <div class="day-display">
+                    <span class="day-label">Day</span>
+                    <span class="day-number" id="displayDay">1</span>
+                    <span class="day-of-year" id="displayDayOfYear">of 365</span>
+                </div>
+                <button class="plan-nav-btn" id="nextDay">
+                    Next
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="plan-content" id="planContent">
+                <div class="plan-header">
+                    <h3 class="plan-date" id="planDate"></h3>
+                    <span class="plan-badge" id="planDayLabel">Day 1</span>
+                </div>
+                <div class="plan-readings" id="planReadings"></div>
+                <div class="plan-reflection">
+                    <h4>Reflection</h4>
+                    <p class="reflection-text" id="reflectionText"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2 class="section-title">About This Platform</h2>
+                    <p class="about-text">
+                        <strong>BiblePlans</strong> is a comprehensive Bible reading and study platform designed to help you grow spiritually through consistent engagement with God's Word.
+                    </p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fa-solid fa-book-open"></i>
+                            <div>
+                                <h4>Complete Bible Access</h4>
+                                <p>Read any book, chapter, or verse from the entire Bible with easy navigation.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fa-solid fa-heart"></i>
+                            <div>
+                                <h4>Emotional Guidance</h4>
+                                <p>Find Bible verses tailored to your feelings — comfort in tough times.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <div>
+                                <h4>365-Day Plan</h4>
+                                <p>Systematic reading plan to journey through all of Scripture in one year.</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fa-solid fa-sun"></i>
+                            <div>
+                                <h4>Daily Inspiration</h4>
+                                <p>Start each day with a fresh verse that changes every midnight (Nigerian time).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="about-card">
+                        <h3>Why Read the Bible Daily?</h3>
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i> Spiritual growth and maturity</li>
+                            <li><i class="fa-solid fa-check"></i> Guidance for daily decisions</li>
+                            <li><i class="fa-solid fa-check"></i> Comfort in difficult times</li>
+                            <li><i class="fa-solid fa-check"></i> Understanding God's promises</li>
+                            <li><i class="fa-solid fa-check"></i> Building faith and trust</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prayer Request Section -->
+    <section id="prayer" class="prayer-section">
+        <div class="container">
+            <div class="prayer-grid">
+                <div class="prayer-info">
+                    <h2 class="section-title">Share Your Prayer Request</h2>
+                    <p class="prayer-text">"The prayer of a righteous person is powerful and effective." — James 5:16</p>
+                    <p class="prayer-note">
+                        Submit your prayer request and we will pray with you. Your requests are treated with utmost confidentiality. You can also join our prayer team to intercede for others.
+                    </p>
+                    <div class="prayer-statistics">
+                        <div class="stat-card">
+                            <span class="stat-num">500+</span>
+                            <span class="stat-desc">Prayers Answered</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-num">1000+</span>
+                            <span class="stat-desc">Prayers Received</span>
+                        </div>
+                    </div>
+                </div>
+                <form class="prayer-form" id="prayerForm" action="https://formsubmit.co/victormoses2015@gmail.com" method="POST">
+                    <!-- FormSubmit configuration -->
+                    <input type="hidden" name="_subject" value="New Prayer Request — BiblePlans Website">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prayer-type">Type of Prayer</label>
+                        <select id="prayer-type" name="prayer-type" required>
+                            <option value="">Select type...</option>
+                            <option value="personal">Personal Need</option>
+                            <option value="healing">Healing</option>
+                            <option value="family">Family</option>
+                            <option value="guidance">Guidance</option>
+                            <option value="thanksgiving">Thanksgiving</option>
+                            <option value="others">Praying for Others</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="prayer-request">Your Prayer Request</label>
+                        <textarea id="prayer-request" name="prayer-request" rows="5" placeholder="Share what you would like us to pray about..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Submit Prayer Request
+                    </button>
+                    <p class="form-note">Your information is kept private and confidential.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donate Modal -->
+    <div class="modal-overlay" id="donateModal">
+        <div class="donate-modal">
+            <button class="close-btn" id="closeDonate">&times;</button>
+            <div class="donate-header">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+                <h3>Support This Ministry</h3>
+                <p>Your generous donation helps keep God's Word freely available to everyone. May God bless you abundantly! <em>— "God loves a cheerful giver." — 2 Corinthians 9:7</em></p>
+            </div>
+            <div class="donate-option">
+                <div class="donate-option-title">
+                    <i class="fa-solid fa-building-columns"></i>
+                    Bank Transfer &bull; GTBANK
+                </div>
+                <div class="donate-detail">
+                    <span class="donate-label">Account Number</span>
+                    <span class="donate-value" id="bankAccount">0126613927</span>
+                    <button class="copy-btn" type="button" data-copy="0126613927"><i class="fa-regular fa-copy"></i> Copy</button>
+                </div>
+            </div>
+            <div class="donate-option">
+                <div class="donate-option-title">
+                    <i class="fa-brands fa-paypal"></i>
+                    PayPal Transfer
+                </div>
+                <div class="donate-detail">
+                    <span class="donate-label">PayPal Email</span>
+                    <span class="donate-value" id="paypalEmail">victormoses2015@gmail.com</span>
+                    <button class="copy-btn" type="button" data-copy="victormoses2015@gmail.com"><i class="fa-regular fa-copy"></i> Copy</button>
+                </div>
+            </div>
+            <p class="donate-thanks">Thank you for sowing into this work. Your partnership is deeply appreciated! 🙏</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 BiblePlans. All rights reserved. | "Your word is a lamp to my feet and a light to my path." — Psalm 119:105</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
