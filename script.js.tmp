@@ -1,0 +1,8 @@
+// Original script.js content up to line 918
+/* Prayer form + nav + donate */
+initPrayerForm();
+initNav();
+initDonateModal();
+
+console.log("✅ Bible Plans & Devotions loaded. Verse of the Day updates at 12am WAT (UTC+1)."));
+/* END_OF_FILE */
